@@ -1,0 +1,72 @@
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:100%;height:100%;overflow:hidden;background:#040608;font-family:"Courier New",Courier,monospace;color:#8aaa9a;user-select:none;-webkit-user-select:none}
+#game-container{position:relative;width:100vw;height:100vh;min-width:640px;min-height:480px;overflow:hidden;background:#040608}
+#game-canvas{position:absolute;top:0;left:0;width:100%;height:100%;display:block;image-rendering:pixelated}
+
+.panel-overlay{position:absolute;top:0;left:0;width:100%;height:100%;display:none;align-items:center;justify-content:center;z-index:100;background:rgba(2,3,6,0.90);backdrop-filter:blur(3px)}
+.panel-overlay.active{display:flex}
+.panel-box{background:rgba(6,8,14,0.96);border:1px solid #0a2a2a;padding:28px 36px;text-align:center;max-width:520px;width:94%;box-shadow:0 0 60px rgba(0,229,255,0.06),inset 0 0 30px rgba(0,0,0,0.5)}
+.panel-box h1,.panel-box h2{font-size:24px;color:#00e5ff;letter-spacing:5px;text-transform:uppercase;margin-bottom:6px;text-shadow:0 0 18px rgba(0,229,255,0.35)}
+.panel-box .subtitle{font-size:13px;color:#0a5a5a;letter-spacing:3px;margin-bottom:18px}
+
+.title-main{font-size:36px;color:#00e5ff;letter-spacing:10px;margin-bottom:2px;text-shadow:0 0 25px rgba(0,229,255,0.4),0 0 50px rgba(0,229,255,0.15)}
+.title-sub{font-size:14px;color:#0a5a5a;letter-spacing:6px;margin-bottom:22px}
+.title-flavor{font-size:12px;color:#1a5a4a;line-height:1.8;margin-bottom:20px;white-space:pre-line}
+
+.btn{display:inline-block;padding:11px 30px;margin:5px 4px;background:rgba(0,40,40,0.5);border:1px solid #0a4a4a;color:#00e5ff;font-family:inherit;font-size:14px;letter-spacing:2px;text-transform:uppercase;cursor:pointer;transition:all .15s ease}
+.btn:hover{background:rgba(0,80,80,0.5);border-color:#00e5ff;box-shadow:0 0 18px rgba(0,229,255,0.2);color:#66f0ff}
+.btn:active{transform:scale(.97)}
+.btn-danger{border-color:#3a1a1a;color:#ff5544;background:rgba(40,10,10,0.5)}
+.btn-danger:hover{background:rgba(80,20,20,0.5);border-color:#ff4433;box-shadow:0 0 18px rgba(255,68,51,0.2)}
+.btn-sm{padding:6px 16px;font-size:12px;margin-top:8px}
+.btn-hard{border-color:#5a2a4a;color:#ff44aa;background:rgba(40,10,30,0.5)}
+.btn-hard:hover{background:rgba(80,20,50,0.5);border-color:#ff44aa;box-shadow:0 0 18px rgba(255,68,170,0.2);color:#ff88cc}
+
+.how-content{text-align:left;font-size:12px;line-height:2;color:#5a9a8a;margin:14px 0;max-height:55vh;overflow-y:auto}
+.bestiary-content{text-align:left;font-size:12px;line-height:1.8;color:#5a9a8a;margin:14px 0;max-height:55vh;overflow-y:auto}
+.bestiary-section{color:#00e5ff;font-size:13px;letter-spacing:2px;margin:12px 0 6px;text-align:center}
+.be{margin:3px 0;padding-left:4px}
+.how-content .key{display:inline-block;padding:1px 7px;background:rgba(0,40,40,0.4);border:1px solid #0a4a4a;color:#00e5ff;font-size:11px;margin:0 2px}
+
+/* ===== HUD ===== */
+#game-hud{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;display:none;z-index:50}
+#game-hud.active{display:block}
+.hud-top{position:absolute;top:10px;left:10px;right:220px;display:flex;justify-content:space-between;align-items:flex-start}
+.hud-left{display:flex;flex-direction:column;gap:4px}
+.floor-tag{font-size:14px;color:#00e5ff;letter-spacing:2px;margin-bottom:4px;text-shadow:0 0 8px rgba(0,229,255,0.3)}
+.hud-bars{display:flex;flex-direction:column;gap:5px;min-width:200px}
+.hud-bar-row{display:flex;align-items:center;gap:6px;height:18px}
+.hud-bar-label{font-size:12px;color:#0a6a5a;width:32px;text-align:right;letter-spacing:1px;font-weight:bold}
+.hud-bar-track{flex:1;height:12px;background:rgba(6,10,14,0.9);border:1px solid #0a2020;max-width:150px}
+.hud-bar-fill{height:100%;transition:width .2s ease}
+.hud-bar-val{font-size:12px;color:#4a9a7a;width:28px;font-weight:bold}
+.hud-info{text-align:right}
+#objective-text{font-size:14px;color:#00e5ff;letter-spacing:1px;text-shadow:0 0 8px rgba(0,229,255,0.25);margin-bottom:4px}
+#item-count{font-size:14px;color:#6aaaa0}
+#room-label{font-size:12px;color:#1a5a4a;letter-spacing:1px;margin-top:3px}
+
+#interact-prompt{position:absolute;bottom:70px;left:50%;transform:translateX(-50%);font-size:14px;color:#66f0ff;letter-spacing:2px;text-shadow:0 0 10px rgba(0,229,255,0.3);background:rgba(4,8,14,0.8);padding:8px 18px;border:1px solid #0a3a3a;transition:opacity .2s;opacity:0;pointer-events:none;white-space:nowrap}
+#msg-text{position:absolute;top:55px;left:50%;transform:translateX(-50%);font-size:16px;color:#ccffe8;letter-spacing:2px;text-shadow:0 0 14px rgba(0,229,255,0.4);background:rgba(4,8,14,0.85);padding:10px 22px;border:1px solid #0a3a3a;white-space:nowrap;transition:opacity .3s;opacity:0;pointer-events:none}
+
+#buff-list{position:absolute;bottom:12px;left:12px;display:flex;gap:8px;pointer-events:none;flex-wrap:wrap;max-width:70%}
+.buff-item{background:rgba(4,8,14,0.85);border:1px solid;padding:4px 10px;display:flex;gap:8px;align-items:center}
+.buff-name{font-size:12px;letter-spacing:1px;font-weight:bold}
+.buff-desc{font-size:11px;color:#5a8a7a}
+.buff-time{font-size:11px;color:#4a7a6a;min-width:32px;text-align:right}
+
+#btn-mute{position:absolute;top:10px;right:220px;font-size:18px;background:rgba(4,8,14,0.6);border:1px solid #0a2a2a;color:#3a8a6a;width:30px;height:30px;cursor:pointer;pointer-events:all;z-index:200;display:flex;align-items:center;justify-content:center;line-height:1}
+
+.stat-line{font-size:14px;color:#5a9a8a;margin:6px 0;letter-spacing:1px}
+.stat-line.cause{color:#ff4433;font-size:16px;letter-spacing:2px;margin-bottom:10px}
+#success-screen h2{color:#39ff14;text-shadow:0 0 15px rgba(57,255,20,0.35)}
+#gameover-screen h2{color:#ff4433;text-shadow:0 0 15px rgba(255,68,51,0.35)}
+
+#game-container::after{content:'';position:absolute;top:0;left:0;width:100%;height:100%;background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,0.02) 2px,rgba(0,0,0,0.02) 4px);pointer-events:none;z-index:300}
+
+@media(max-width:700px){
+  .panel-box{padding:18px 18px}
+  .title-main{font-size:26px;letter-spacing:5px}
+  .hud-bars{min-width:150px}
+  .hud-bar-track{max-width:100px}
+  .btn{padding:9px 20px;font-size:12px}
+}
